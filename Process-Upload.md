@@ -1,0 +1,1 @@
+Describe how to validate, handle file upload using Joomla core API
