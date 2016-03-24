@@ -1,0 +1,1 @@
+Introduction about MVC, and how it works in Joomla
