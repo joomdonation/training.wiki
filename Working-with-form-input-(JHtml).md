@@ -2,6 +2,6 @@
 
 # Boolean
 
-# Calendar
+# Calendar (Date Picker)
 
 # Checkboxes
