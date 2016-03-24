@@ -1,1 +1,0 @@
-Learn how to develop Joomla extensions use our own small RAD library
