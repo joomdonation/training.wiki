@@ -6,13 +6,13 @@ PHP Basic
   - [Array Functions](Array-Functions)
   - [String Functions](String-Functions)
 
-Joomla Libraries
+Joomla API
 
   - [Working with database](Working-with-Database)
   - [Working with input data using JInput](Working-with-input-data-using-JInput)
   - [Working with form inputs using JHtml](Working-with-form-input-(JHtml))
 
-OSF
+RAD
 
   - [MVC Introduction](MVC-Introduction)
   - [Naming Convention](Naming-convention)
