@@ -14,3 +14,38 @@
 13. [str-replace](http://php.net/manual/en/function.str-replace.php)
 
 # Exercises
+1. Write a PHP script to:
+a) transform a string all uppercase letters. 
+b) transform a string all lowercase letters. 
+c) make a string's first character uppercase.
+d) make a string's first character of all the words uppercase.
+
+2. Write a PHP script to check if a string contains a specific string
+Sample string : 'The quick brown fox jumps over the lazy dog.'
+Check whether the said string contains the string 'jumps'.
+
+3. Write a PHP script to convert the value of a PHP variable to string
+For example, $a = 3; 
+
+4. Write a PHP script to extract the file name from the following string
+Sample String : 'www.example.com/public_html/index.php'
+Expected Output : 'index.php' 
+
+5. Write a PHP script to extract the user name from the following email ID
+Sample String : 'rayy@example.com'
+Expected Output : 'rayy' 
+
+6. Write a PHP script to get the last three characters of a string
+Sample String : 'rayy@example.com'
+Expected Output : 'com' 
+
+7. Write a PHP script to replace the 'the' of the following string with 'That'
+
+Sample date : 'the quick brown fox jumps over the lazy dog.'
+Expected Result : That quick brown fox jumps over That lazy dog.
+
+8. Write a PHP script to remove a part of a string from the beginning
+Sample string : 'rayy@example.com'
+Expected Output : 'example.com'
+
+
