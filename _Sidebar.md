@@ -1,4 +1,9 @@
 [Home](Home)
+PHP Basic
+
+  - [Control Structures](Control-Structures)
+  - [Array Functions](Array-Functions)
+  - [String Functions](String-Functions)
 
 Joomla Libraries
 
