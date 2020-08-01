@@ -55,8 +55,30 @@ $model = $this->getModel('category');
 // Gọi hàm saveCategory của category model để lưu thông tin của category người dùng vừa thêm hoặc update
 $model->saveCategory($this->input);
 
-Trong trường hợp mình không truyền tên của model, hệ thống sẽ lấy về model trùng tên với controller. Chẳng hạn nếu gọi $model = $this->getModel(); trong category controller, hệ thống sẽ trả về category model.
+Trong trường hợp mình không truyền tên của model, hệ thống sẽ lấy về model trùng tên với controller. 
+Chẳng hạn nếu gọi $model = $this->getModel(); trong category controller, hệ thống sẽ trả về category model.
 
+**setRedirect()**: Hàm này dùng để set the URL mà user sẽ được redirect đến. Hàm này có 3 tham số, trong đó chỉ có tham số đầu tiên là required, các tham số còn lại là optional
+
+- $url: URL người dùng sẽ được chuyển đến
+- $msg: Message được hiển thị ở trang người dùng được chuyển đến
+- $msgType: Type của message (info, warning, error)
+
+Thông thường, hàm này sẽ được gọi sau khi một action nào đó được thực hiện. Ví dụ sau khi lưu category, hệ thống gọi hàm này để redirect người dùng đến trang hiển thị danh sách categories cùng với một message thông báo là category sẽ được lưu.
+
+```php
+class TrainingControllerCategory extends TrainingController
+{
+	public function save()
+	{
+		$model = $this->getModel();
+
+		$model->store($this->input);
+
+		$this->setRedirect('index.php?option=com_training&view=categories', 'Category ID :' . $this->input->getInt('id') . ' was successfully saved');
+	}
+}
+```
 
 
 
