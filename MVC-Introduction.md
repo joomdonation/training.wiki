@@ -230,6 +230,93 @@ class TrainingViewItemHtml extends RADViewHtml
 }
 ```
 
+# Model
+
+- Thông thường 1 component sẽ có nhiều model. Các model được lưu trong cùng 1 thư mục model.
+- Trong một component, nếu như Controller có thể coi là kẻ điều khiển, phân công công việc, View là kẻ hiển thị (mông má, son phấn, trưng bày ra ngoài) thì Model có thể coi là một anh công nhân, người thực hiện các công việc chính. Thông thường, hoạt động của component được chia thành 2 loại:
+
++ Hiển thị thông tin. Trong trường hợp này, 1 view trong component sẽ được gọi để hiển thị dữ liệu nào đó. Ví dụ khi người dùng truy cập vào url index.php?option=com_training&view=items, hệ thống sẽ hiển thị các items được lưu trong cơ sở dữ liệu. Để hiển thị những items này, view cần có dữ liệu. Nhưng view không trực tiếp truy vấn database để lấy về dữ liệu nó muốn. Việc này nặng nhọc, em chỉ son phấn rồi trưng bày thôi :D, nên view sẽ bảo: Thằng Model kia, vào kho lấy ra các items cho chị để chị còn trưng bày. Code kiểu như:
+
+```php
+$this->data = $this->model->getData();
+```
+Trường hợp này, model sẽ truy vấn dữ liệu từ database, và trả về thông qua hàm getData(). Dữ liệu này được gán vào thuộc tính data của view. Sau đó trong file layout của view có thể truy cập đến dữ liệu này và hiển thị theo cách nó muốn thông qua $this->data. Tương tự cho các dữ liệu khác, tùy thuộc vào chức năng của từng view.
+
++ Thực hiện một hành động, ví dụ lưu thông tin của một bản ghi (thông tin này người dùng nhập trên form). Trường hợp này, khi người dùng nhập xong thông tin và click vào 1 button, 1 hàm trong controller sẽ được thực hiện (dựa trên giá trị của biến task). Chẳng hạn hàm save()
+
+```php
+class TrainingControllerCategory extends TrainingController
+{
+	public function save()
+	{
+		$model = $this->getModel();
+
+		$model->store($this->input);
+
+		$task = $this->getTask();
+
+		if ($task == 'save')
+		{
+			// Save action, redirect users to list items page
+			$this->setRedirect('index.php?option=com_training&view=categories');
+		}
+		else
+		{
+			// Apply action, redirect users to edit item page so that they can make additional change to the item if needed
+			$this->setRedirect('index.php?option=com_training&view=category&id=' . $this->input->getInt('id'));
+		}
+
+		$this->setRedirect('index.php?option=com_training&view=categories', 'Category ID :' . $this->input->getInt('id') . ' was successfully saved');
+	}
+}	
+```
+
+Nhìn vào ví dụ trên, ta thấy khi lưu dữ liệu, Controller (anh chàng điều khiển) không trực tiếp thực hiện việc lưu trữ. Nó:
+
+- Tạo ra $model object 
+- Bảo với Model (dữ liệu đây, lưu vào cho Anh rồi thông báo cho anh kết quả)
+
+Kiểu kiểu như vậy. Lưu trữ ra sao, như thế nào là việc của Model, controller chỉ cung câp dữ liệu đầu vào rồi yêu cầu Model thực hiện.
+
+## Quy tắc đặt tên
+- Thông thường, mỗi view có 1 model gắn liền với nó (model cung cấp dữ liệu cho view để hiển thị). Tuy nhiên, cũng có trường hợp model chỉ dùng để sử lý dữ liệu, và không liên quan đến view.
+
+- Mỗi model là 1 class. Thên của class được đặt theo quy tắc ComponentnameModelName. Ví dụ:
+
+```php
+// Model cho chức năng thêm, sửa, xóa, publish, unpublish 1 item), về cơ bản là quản lý 1 item
+class TrainingModelCategory extends RADModelAdmin
+{
+}
+
+// Model cho chức năng hiển thị danh sách các items
+class TrainingModelItems extends RADModelList
+{
+}
+
+// Generic Model (thực hiện các tác vụ nào đó)
+class TrainingModelItems extends RADModel
+{
+
+}
+```
+
+## Chọn loại class để kế thừa cho Model
+Nhìn vào sample code ở trên, ta có thể thấy có 3 base Model class mà một model có thể extends: RADModelList, RADModelAdmin, RADModel. Vậy chọn lựa class nào để extends cho view model của bạn. Quy tắc là:
+
+- Đối với Model gắn với view hiển thị danh sách các bản ghi (từ 1 hoặc nhiều bảng), ta sẽ extends RADModelList. Class này đã có các public method lấy về dữ liệu cần thiết cho view: getData() (trả về danh sách các bản ghi), getState() (trả về model state), getPagination() (trả pagination object). Đây là dữ liệu cần thiết nhất cho một view hiển thị danh sách các items (từ 1 hoặc nhiều bảng trong co sở dữ liệu)
+
+- Đối với Model gắn với view hiển thị thông tin 1 item (frontend) hoặc add/edit 1 item, ta sẽ extends RADModelAdmin. Class này đã có các public method để thực hiện các action cần thiết đối với 1 item:
+
++ getData(): Trả về item đang cần được add/edit
++ store(): Lưu item đang được add/edit
++ delete(): Xóa các items khỏi database
++ publish(), unpublish(): Publish, unpublish items. 
+
+- Đối với các trường hợp còn lại, model class chỉ cần extends RADModel class. Cần thực hiện thao tác gì, model chỉ việc viết các public methods tương ứng. Các public methods này có thể được gọi bởi controller hoặc view khi cần thiết.
+
+
+## Các hàm thư viện hay dùng trong model
 
 
 
