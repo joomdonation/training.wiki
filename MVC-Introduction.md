@@ -43,3 +43,21 @@ Như đã đề cập ở trên, trong 1 component sẽ có nhiều controller. 
 
 + Nếu biến task có giá trị bao gồm dấu ., hệ thống sẽ thực hiện 1 hàm trong subcontroller. Phần phía trước dấu . là tên của controller, phần phía sau dấu . là tên của hàm cần thực hiện. Ví dụ index.php?option=com_training&task=category.delete_selected_categories sẽ thực hiện hàm delete_selected_categories trong category controller.
 
+## Các hàm hay được dùng trong controller
+
+**getModel()**: Hàm này sẽ trả về một model object. Khi gọi hàm getModel, ta có thể truyền tên của model chúng ta cần lấy về. Chẳng hạn, trong hàm save_category của category controller, ta có thể gọi:
+
+```php
+
+// Trả về category model
+$model = $this->getModel('category');
+
+// Gọi hàm saveCategory của category model để lưu thông tin của category người dùng vừa thêm hoặc update
+$model->saveCategory($this->input);
+
+Trong trường hợp mình không truyền tên của model, hệ thống sẽ lấy về model trùng tên với controller. Chẳng hạn nếu gọi $model = $this->getModel(); trong category controller, hệ thống sẽ trả về category model.
+
+
+
+
+
