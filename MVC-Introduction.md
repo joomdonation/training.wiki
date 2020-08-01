@@ -194,7 +194,7 @@ class TrainingViewItemsHtml extends RADViewList
  Đối với view dạng này, chúng ta chỉ cần override hàm prepareView() để chuẩn bị thêm các dữ liệu khác để hiện thị trong layout. Ví dụ:
 
 ```php
-class TrainingViewItemHtml extends RADViewHtml
+class TrainingViewItemHtml extends RADViewItem
 {
 	protected function prepareView()
 	{
@@ -216,8 +216,19 @@ class TrainingViewItemHtml extends RADViewHtml
 }
 ```
 
+- Đối với các view còn lại (không phải hiển thị danh sách bản ghi, không phải hiển thị thông tin chi tiết 1 item hoắc add/edit item form), chỉ cần extend RADViewHtml. Trường hợp này, view class sẽ phải làm toàn bộ công việc lấy dữ liệu cần thiết để hiển thị view, set thành các thuộc tính của view class để hiển thị trong layout. Ví dụ:
 
+```php
+class TrainingViewItemHtml extends RADViewHtml
+{
+	public function display()
+	{
+		$this->item = $this->model->getData();
 
+		parent::display();
+	}
+}
+```
 
 
 
