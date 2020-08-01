@@ -32,3 +32,14 @@ class TrainingControllerProduct extends TrainingController
 ```
 
 Nhìn vào code ở trên, ta có thể thấy base controller có tên class được đặt theo quy tắc ComponentnameController. Các sub-controllers được đặt theo quy tắc ComponentnameControllerSubcontrollername. Các sub-controllers đều extends base controller.
+
+## Biến task
+
+Như đã đề cập ở trên, trong 1 component sẽ có nhiều controller. Mỗi controller là 1 class với nhiều hàm khác nhau. Vậy câu hỏi đặt ra là hệ thống sẽ thực hiện hàm nào của controller nào? Câu trả lời là thông qua giá trị của biến task (có thể truyên trực tiếp thông qua GET hoặc thông qua POST - với một biến hidden):
+
++ Nếu giá trị của biến task empty, hệ thống sẽ thực hiện hàm display của base controller. Trong trường hợp này, một view nào đó sẽ được hiển thi. Ví dụ: index.php?option=com_training&view=categories, hệ thống sẽ hiển thị view category của component com_training. index.php?option=com_training&view=item&id=1 sẽ hiển thị view item của com_training.
+
++ Nếu biến task có giá trị (và không bao gồm .), hệ thống sẽ thực hiện hàm có tên trùng với giá trị của biến task trong base controller. Ví dụ index.php?option=com_training&task=store_data sẽ thực hiện hàm store_data trong base controller. index.php?option=com_training&task=process_sending_email sẽ thực hiện hàm process_sending_email trong base controller.
+
++ Nếu biến task có giá trị bao gồm dấu ., hệ thống sẽ thực hiện 1 hàm trong subcontroller. Phần phía trước dấu . là tên của controller, phần phía sau dấu . là tên của hàm cần thực hiện. Ví dụ index.php?option=com_training&task=category.delete_selected_categories sẽ thực hiện hàm delete_selected_categories trong category controller.
+
