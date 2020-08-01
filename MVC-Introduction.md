@@ -66,7 +66,8 @@ Chẳng hạn nếu gọi $model = $this->getModel(); trong category controller,
 - $msg: Message được hiển thị ở trang người dùng được chuyển đến
 - $msgType: Type của message (info, warning, error)
 
-Thông thường, hàm này sẽ được gọi sau khi một action nào đó được thực hiện. Ví dụ sau khi lưu category, hệ thống gọi hàm này để redirect người dùng đến trang hiển thị danh sách categories cùng với một message thông báo là category sẽ được lưu.
+Thông thường, hàm này sẽ được gọi sau khi một action nào đó được thực hiện. Ví dụ sau khi lưu category, 
+hệ thống gọi hàm này để redirect người dùng đến trang hiển thị danh sách categories cùng với một message thông báo là category đã được lưu.
 
 ```php
 class TrainingControllerCategory extends TrainingController
@@ -81,7 +82,6 @@ class TrainingControllerCategory extends TrainingController
 	}
 }
 ```
-
 
 
 
