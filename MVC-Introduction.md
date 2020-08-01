@@ -189,7 +189,32 @@ class TrainingViewItemsHtml extends RADViewList
 }
 ```
 
+- Đối với view hiển thị thông tin 1 item (frontend) hoặc add/edit 1 item, ta sẽ extends RADViewItem. Class này đã có code lấy item cần được hiển thị hoặc add/edit hiện tại: **$this->item** (item cần hiển thị hoặc add/edit), **$this->state**  (chứa model states - giải thích sau), , **$this->lists** chứa basic select dropdown for an item: $this->lists['published'] (chọn published status của item Yes/No), $this->lists['access'] (hiển thị dropdown cho phép chọn Access Level cho 1 item), $this->lists['language'] cho phép chọn language cho item - đối với trường hợp site đa ngôn ngữ)
 
+ Đối với view dạng này, chúng ta chỉ cần override hàm prepareView() để chuẩn bị thêm các dữ liệu khác để hiện thị trong layout. Ví dụ:
+
+```php
+class TrainingViewItemHtml extends RADViewHtml
+{
+	protected function prepareView()
+	{
+		parent::prepareView();
+
+		$db    = JFactory::getDbo();
+		$query = $db->getQuery(true);
+		$query->select('id, title')
+			->from('#__training_categories')
+			->where('published = 1')
+			->order('title');
+		$db->setQuery($query);
+
+		$options                    = array();
+		$options[]                  = JHtml::_('select.option', '0', JText::_('TRAINING_SELECT_CATEGORY'), 'id', 'title');
+		$options                    = array_merge($options, $db->loadObjectList());
+		$this->lists['category_id'] = JHtml::_('select.genericlist', $options, 'category_id', '', 'id', 'title', $this->item->category_id);
+	}
+}
+```
 
 
 
