@@ -43,6 +43,8 @@ Như đã đề cập ở trên, trong 1 component sẽ có nhiều controller. 
 
 + Nếu biến task có giá trị bao gồm dấu ., hệ thống sẽ thực hiện 1 hàm trong subcontroller. Phần phía trước dấu . là tên của controller, phần phía sau dấu . là tên của hàm cần thực hiện. Ví dụ index.php?option=com_training&task=category.delete_selected_categories sẽ thực hiện hàm delete_selected_categories trong category controller.
 
+##
+
 ## Các hàm hay được dùng trong controller
 
 **getModel()**: Hàm này sẽ trả về một model object. Khi gọi hàm getModel, ta có thể truyền tên của model chúng ta cần lấy về. Chẳng hạn, trong hàm save_category của category controller, ta có thể gọi:
@@ -80,6 +82,25 @@ class TrainingControllerCategory extends TrainingController
 
 		$this->setRedirect('index.php?option=com_training&view=categories', 'Category ID :' . $this->input->getInt('id') . ' was successfully saved');
 	}
+}
+```
+
+**setMessage($text, $type = 'message')**: Hàm này dùng để set message sẽ được hiển thị (trong trường hợp mình không muốn truyền message trong hàm setRedirect ở trên. Trong hàm này, chỉ có tham số thứ nhất là required, tham số thứ 2 optional.
+
+**getTask()**: Có một số trường hợp 2 task khác nhau (ví dụ save, apply) gọi đến cùng 1 hàm của controller (save). Để phân biệt task nào đang được thực hiện rồi redirect user đến trang phù hợp, ta có thể gọi hàm $this->getTask()
+
+```php
+$task = $this->getTask();
+
+if ($task == 'save')
+{
+	// Save action, redirect users to list items page
+	$this->setRedirect('index.php?option=com_training&view=categories');
+}
+else
+{
+	// Apply action, redirect users to edit item page so that they can make additional change to the item if needed
+	$this->setRedirect('index.php?option=com_training&view=category&id=' . $this->input->getInt('id'));
 }
 ```
 
