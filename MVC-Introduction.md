@@ -55,6 +55,8 @@ $model = $this->getModel('category');
 // Gọi hàm saveCategory của category model để lưu thông tin của category người dùng vừa thêm hoặc update
 $model->saveCategory($this->input);
 
+```
+
 Trong trường hợp mình không truyền tên của model, hệ thống sẽ lấy về model trùng tên với controller. 
 Chẳng hạn nếu gọi $model = $this->getModel(); trong category controller, hệ thống sẽ trả về category model.
 
