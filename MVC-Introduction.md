@@ -104,5 +104,30 @@ else
 }
 ```
 
+## Các thuộc tính quan trọng của controller
+**$this->input**: Đây là input object cho phép lấy về dữ liệu của request (GET + POST). Code hay dùng:
+
+```php
+$option    = $this->input->getCmd('option');
+$view      = $this->input->getCmd('view');
+$id        = $this->input->getInt('id'); // Trả về dữ liệu là kiểu số nguyên
+$firstName = $this->input->getString('first_name'); // Trả về dữ liệu là kiểu chuỗi
+$price     = $this->input->getFloat('price'); // Trả về dữ liệu là kiểu số thực
+$comment   = $this->input->get('comment', '', 'raw'); // Trả về dữ liệu chính xác như người dùng nhập vào
+
+// Lấy dữ liệu dạng mảng, sau đó convert toàn bộ các phần tử của mảng này sang integer
+$cid      = $this->input->get('cid', [], 'array');
+$cid      = JArrayHelper::toInteger($cid);
+
+```
+Đôi khi mình muốn lây toàn bộ dữ liệu từ 1 request, trường hợp đó ta có thể gọi **getData()** method của input object
+
+```php
+$data     = $this->input->getData(); // Trả về toàn bộ data của request (POST + GET)
+$postData = $this->input->post->getData(); // Chỉ trả về toàn bộ data từ POST (ví dụ dữ liệu người dùng nhập trên form)
+$getData  = $this->input->get->getData(); // Chỉ trả về toàn bộ data từ GET (dữ liệu truyền trên URL)
+```
+
+**$this->app**: Trả về application object. Thông thường có thể gọi $this->app->redirect('index.php?option=com_traning&view=items'); để redirect user đến 1 url nào đó. Cũng có thể dùng $this->app để send header response (phức tạp và ít dùng, chưa cần quan tâm)
 
 
