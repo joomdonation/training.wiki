@@ -43,8 +43,6 @@ Như đã đề cập ở trên, trong 1 component sẽ có nhiều controller. 
 
 + Nếu biến task có giá trị bao gồm dấu ., hệ thống sẽ thực hiện 1 hàm trong subcontroller. Phần phía trước dấu . là tên của controller, phần phía sau dấu . là tên của hàm cần thực hiện. Ví dụ index.php?option=com_training&task=category.delete_selected_categories sẽ thực hiện hàm delete_selected_categories trong category controller.
 
-##
-
 ## Các hàm hay được dùng trong controller
 
 **getModel()**: Hàm này sẽ trả về một model object. Khi gọi hàm getModel, ta có thể truyền tên của model chúng ta cần lấy về. Chẳng hạn, trong hàm save_category của category controller, ta có thể gọi:
@@ -129,5 +127,73 @@ $getData  = $this->input->get->getData(); // Chỉ trả về toàn bộ data t�
 ```
 
 **$this->app**: Trả về application object. Thông thường có thể gọi $this->app->redirect('index.php?option=com_traning&view=items'); để redirect user đến 1 url nào đó. Cũng có thể dùng $this->app để send header response (phức tạp và ít dùng, chưa cần quan tâm)
+
+
+# View
+
+- View dùng để hiển thị dữ liệu. Thông thường url để hiện thị view có dạng: index.php?option=com_training&view=categories hoặc index.php?option=com_training&id=1....Trên URL, có 2 tham số bắt buộc: option (cho biết hệ thống cần hiển thị view tử component nào và view để quyết định view nào sẽ được hiển thị).
+
+- Tất cả các view của componnet được lưu trong thư mục view (administrator/components/com_training/view). Mỗi view thông thường có 1 file html.php (view class) và một layout (default.php). Ví dụ view items gồm **administrator/components/com_training/view/items/html.php** (view class) và administrator/components/com_training/view/items/tmpl/default.php (layout)
+
+- Vì vai trò của view là hiển thị dữ liệu nên phải có cái gì đó lấy dữ liệu về. Thông thường vỡi mỗi view sẽ có 1 có một model class găn liền với nó. Model class của view có thể được truy cập thông quan thuộc tính model của view class ($this->model) Khi cần hiển thị dữ liệu, view sẽ bảo: Đại ca model, em cần danh sách category, lấy về cho em nhé :D :
+
+```php
+$this->data = $data = $this->model->getData(); // Gọi đến hàm ->getData của model class tương ứng để lấy về dữ liệu
+```
+
+## Quy tắc đặt tên view class
+Mỗi view class sử dụng tên class theo format ComponentnameViewViewnamHtml. Ví dụ:
+
+```php
+class TrainingViewItemsHtml extends RADViewList
+{
+}
+
+class TrainingViewItemHtml extends RADViewItem
+{
+}
+
+class TrainingViewItemConfiguration extends RADViewHtml
+{
+}
+```
+
+## Chọn loại class để kế thừa cho view
+Nhìn vào sample code ở trên, ta có thể thấy có 3 base view class mà một view có thể extends RADViewList, RADViewItem, RADViewHtml. Vậy chọn lựa class nào để extends cho view class của bạn. Quy tắc là:
+
+- Đối với view hiển thị danh sách các bản ghi (từ 1 hoặc nhiều bảng), ta sẽ extends RADViewList. Class này đã có code lấy về các thuộc tính cơ bản cần thiết để hiển thị danh sách các bản ghi: **$this->items** (danh sách các bản ghi cần hiển thị), **$this->state**  (chứa model states - giải thích sau), **$this->pagination** (chứa pagination object), **$this->lists** (chứa basic filter dropdown, $this->lists['filter_access'], $this->lists['filter_state']) 
+
+Đối với view dạng này, chúng ta chỉ cần override hàm prepareView() để chuẩn bị thêm các dữ liệu khác để hiện thị trong layout. Ví dụ:
+
+```php
+class TrainingViewItemsHtml extends RADViewList
+{
+
+	protected function prepareView()
+	{
+		parent::prepareView();
+
+		$db    = JFactory::getDbo();
+		$query = $db->getQuery(true);
+		$query->select('id, title')
+			->from('#__training_categories')
+			->where('published = 1')
+			->order('title');
+		$db->setQuery($query);
+
+		$options                           = array();
+		$options[]                         = JHtml::_('select.option', '0', JText::_('TRAINING_SELECT_CATEGORY'), 'id', 'title');
+		$options                           = array_merge($options, $db->loadObjectList());
+		$this->lists['filter_category_id'] = JHtml::_('select.genericlist', $options, 'filter_category_id', ' onchange="submit();" ', 'id', 'title', $this->state->filter_category_id);
+	}
+}
+```
+
+
+
+
+
+
+
 
 
