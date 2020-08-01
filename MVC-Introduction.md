@@ -317,6 +317,11 @@ Nhìn vào sample code ở trên, ta có thể thấy có 3 base Model class mà
 
 
 ## Các hàm thư viện hay dùng trong model
+```php
+$db = $this->getDbo(); // Hàm này trả về database object. Trong model, ta sử dụng hàm này thay vì $db = JFactory::getDbo(); như trong những nơi khác
+$row = $this->getTable(); // Hàm này trả về một table object. Tùy thuộc vào model ta đang viết code mà table class tương ứng sẽ trả về (giải thích trực tiếp)
+$row = $this->getTable('Item'); // Hàm này trả về 1 object của Item table class (TrainingTableItem). Khác với hàm phía trên, hàm này mình truyên tham số chỉ rõ loại table class mình muốn lấy về.
 
+```
 
 
