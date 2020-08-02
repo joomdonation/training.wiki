@@ -15,10 +15,10 @@ Joomla API
 RAD
 
   - [MVC Introduction](MVC-Introduction)
-  - [RADModelList](model-list)
+  - [RADModelList](RADModelList)
   - [RADViewList](RADViewList)
-  - [RADModelAdmin](model-admin)
-  - [RADViewItem](view-item)
+  - [RADModelAdmin](RADModelAdmin)
+  - [RADViewItem](RADViewItem)
   - [Naming Convention](Naming-convention)
   - [List items](List-records-in-backend)
   - [Add/Edit item](Add-edit-record-backend)
