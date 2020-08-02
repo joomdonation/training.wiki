@@ -78,11 +78,25 @@ protected function initData()
 ```
 Với đoạn code vừa rồi, trường published khi thêm mới sẽ được set thành No (thay vì Yes như mặc định), trường access sẽ có giá trị = 4 (thay vì = 2 , Public acess level như mặc định)
 
-**2. Hàm beforeStore()**
+**2. Hàm beforeStore($row, $input, $isNew)**
+
+```php
+/**
+ * Give a chance for child class to pre-process the data
+ *
+ * @param $row
+ * @param $input
+ * @param $isNew bool
+ */
+protected function beforeStore($row, $input, $isNew)
+{
+
+}
+```
 
 Như trong ví dụ ở trên, hàm này dùng để chuẩn bị dữ liệu trước khi dữ liệu được lưu vào database. Nó cũng có thể được sử dụng để upload file, resize image... nếu cần thiết.
 
-**3. Hàm afterStore()**
+**3. Hàm afterStore($row, $input, $isNew)**
 
 Hàm này thường được sử dụng để sử lý thêm các thao tác cần thiết sau khi dữ liệu chính (của item) đã được lưu vào database. Chẳng hạn đây là một hàm sử lý trường hợp thêm 1 coupon và coupon code có thể được assign vào nhiều plans trong Membership Pro. Có thể bỏ qua nội dung của hàm này nếu nó quá phức tạp, quan trọng là nắm được ý tưởng sử lý dữ liệu
 
