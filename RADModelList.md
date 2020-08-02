@@ -1,6 +1,9 @@
 # RADModelList
 
-![Standard List Items View](list_items.png)
+
+
+
+
 
 Thông thường đối với view hiển thị danh sách bản ghi từ cở sở dữ liệu (từ một hoặc nhiều bảng), ta sẽ cần có một Model class để lấy về dữ liệu về để hiển thị. Model class này cần extends RADModelList class.
 
