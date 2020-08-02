@@ -61,6 +61,8 @@ echo $this->lists['filter_state'];
 
 2. Hàm addToolbar
 
+![Toolbar buttons](https://user-images.githubusercontent.com/977664/89120240-fc5cf480-d4de-11ea-953a-7d6599bce2e8.png)
+
 - Hàm addToolbar tạo ra các toolbar buttons cho phép người dùng click vào để Add, Edit, Delete, Publish, Unpublish các items (đang được hiển thị trong view hiện tại). 
 
 - Đôi khi bạn muốn bên cạnh các buttons mặc định đó, có thêm các buttons cho chức năng khác. Chẳng hạn, có thêm 1 Export button cho phép export dử liệu ra 1 file Excel, khi đó bạn phải override hàm addToolbar (lí do là vì hàm addToolbar chỉ hiển thị các button mặc định thôi)
