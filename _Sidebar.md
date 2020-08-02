@@ -16,6 +16,9 @@ RAD
 
   - [MVC Introduction](MVC-Introduction)
   - [RADModelList](model-list)
+  - [RADViewList](view-list)
+  - [RADModelAdmin](model-admin)
+  - [RADViewItem](view-item)
   - [Naming Convention](Naming-convention)
   - [List items](List-records-in-backend)
   - [Add/Edit item](Add-edit-record-backend)
