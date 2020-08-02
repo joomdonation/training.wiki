@@ -33,11 +33,15 @@ Như đã đề cập ở phần RADModelList, thông thường ở các view hi
 - $this->state->filter_state: Chứa giá trị người dùng chọn ở published status dropdown filter
 - $this->state->filter_access: Chứa giá trị người dùng chọn ở Access Level dropdown filter
 
-2. $this->pagination
+2. $this->items
+
+Thuộc tính này chứa danh sách các bản ghi sẽ được hiển thị (các bản ghi này được lấy từ database dưới sự trợ giúp của model tương ứng với view - extends RADModelList class)
+
+3. $this->pagination
 
 Thuộc tính này chứa pagination object cho phén hiển thị pagination để người dùng có thể navigate đến các trang khác nhau để xem các bản ghi (trong trường hợp có quá nhiều bản ghi và không thể hiển thị hết trên cùng 1 trang)
 
-3. $this->lists:
+4. $this->lists:
 
 Thuộc tính này là một mảng. Mỗi phần tử của mảng thực chất là 1 filter dropdown. Nếu muốn thêm dropdown filter (như filter_category_id trong ví dụ trên), ta cũng lưu cái dropdown filter đấy vào thành 1 phần tử của mảng $this->lists. Về cơ bản, tất cả các filters sẽ được tạo (sử dụng hàm JHtml::_('select.genericlist'); và chứa trong $this->lists
 
@@ -49,8 +53,23 @@ echo $this->lists['filter_access'];
 echo $this->lists['filter_state'];
 ```
 
+# Các hàm bạn thường phải override khi làm việc với RADViewList
 
+1. Hàm prepareView
 
+- Thông thường bạn phải override hàm này khi cần chuẩn bị thêm dữ liệu cho view, chẳng hạn trong view items, ngoài các filter mặc định, ta cần thêm code đề build filter categories cho phép người dùng chọn 1 category và hệ thống sẽ hiển thị các items thuộc category đó. Khi override hàm này, nhớ gọi parent::prepareView(); trước để hệ thống tự chuẩn bị các dữ liệu cơ bản đầu tiên của view ($this->state, $this->pagination, $this->items, $this->lists)
 
+2. Hàm addToolbar
 
+- Hàm addToolbar tạo ra các toolbar buttons cho phép người dùng click vào để Add, Edit, Delete, Publish, Unpublish các items (đang được hiển thị trong view hiện tại). 
 
+- Đôi khi bạn muốn bên cạnh các buttons mặc định đó, có thêm các buttons cho chức năng khác. Chẳng hạn, có thêm 1 Export button cho phép export dử liệu ra 1 file Excel, khi đó bạn phải override hàm addToolbar (lí do là vì hàm addToolbar chỉ hiển thị các button mặc định thôi)
+
+```php
+protected function addToolbar()
+{
+	parent::addToolbar(); // Gọi hàm này để hệ thống tự động thêm các button New, Edit, Publish, Unpublish, Delete vào toolbar
+
+	JToolbarHelper::custom('export', 'download', 'download', 'Export', false); // Thêm button export
+}
+```
