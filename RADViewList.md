@@ -75,3 +75,15 @@ protected function addToolbar()
 	JToolbarHelper::custom('export', 'download', 'download', 'Export', false); // Thêm button export
 }
 ```
+
+# Khi nào không cần tạo view class ?
+
+Trong một số trường hợp đơn giản khi bạn chỉ cần thị dữ liệu mà:
+
+- Không cần thêm filter
+- Không cần thêm toolbar buttons
+- Và không cần dữ liệu nào khác để hiển thị data)
+
+(Ví dụ khi bạn chỉ cần hiển thị data từ 1 table)
+
+bạn sẽ không cần định nghĩa view class (không cần file html.php trong view). Hệ thống thư viện đủ thông mình để lấy về các dữ liệu cần thiết cho bạn ($this->items, $this->state, $this->lists, $this->pagination) và công việc của bạn chỉ là viết code trong file layout để hiển thị dữ liệu theo cách bạn muốn. Đấy là lí do bạn thấy trong một số trường hợp, bạn thấy trong view không có view class.
