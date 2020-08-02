@@ -43,12 +43,15 @@ public function store($input, $ignore = array())
 - Tiếp theo, hệ thống gọi hàm beforeStore của model. Much đích của việc gọi hàm này là cho phép từng model cụ thể (ví dụ item model, category model...) thực hiện các thao tác tiền sử lý dữ liệu người dùng nhập trên form trước khi dữ liệu này được lưu vào database. Ví dụ bạn có 1 trường cho phép chọn nhiều items (checkboxes trên form) nhưng dữ liệu cho trường đó lại được lưu trong database phân cách nhau = dấu , thì mình có thể sử lý dữ liệu đó. Hoặc nếu item bạn đang add/edit có upload file, bạn có thể sử lý file upload trong hàm beforeStore này:
 
 ```php
-// Lấy dữ liệu từ checkboxes (do người dùng chọn)
-$checkboxes = $input->get('checkboxes', [], 'array');
-// Sử dụng hàm implode để có dữ liệu của các checkbox được chọn cách nhau = dấu ,
-$checkboxes = implode(',', $checkboxes);
-// Store lại input. Lúc này, dữ liệu của field checkboxes đã ở dạng string, và có thể lưu vào database)
-$input->set('checkboxes', $checkboxes);
+protected function beforeStore($row, $input, $isNew)
+{
+	// Lấy dữ liệu từ checkboxes (do người dùng chọn)
+	$checkboxes = $input->get('checkboxes', [], 'array');
+	// Sử dụng hàm implode để có dữ liệu của các checkbox được chọn cách nhau = dấu ,
+	$checkboxes = implode(',', $checkboxes);
+	// Store lại input. Lúc này, dữ liệu của field checkboxes đã ở dạng string, và có thể lưu vào database)
+	$input->set('checkboxes', $checkboxes);
+}
 ```
 
 - Tiếp theo hệ thống gọi $input->getData() để lấy về toàn bộ data mà người dùng nhập trên form. Dữ liệu này dưới dạng mảng
@@ -59,8 +62,76 @@ $input->set('checkboxes', $checkboxes);
 
 - Hệ thống gọi hàm afterStore. Việc gọi hàm này cho phép các model class cụ thể thực hiện các sử lý tiếp theo nếu cần thiết sau khi dữ liệu chính đã được lưu vào trong database.
 
+## Các hàm thương override khi sử dụng RADModelAdmin trong quá trình add/edit item
 
+**1. Hàm initData**
+Đôi khi mình cần phải override hàm này để thay đổi giá trị mặc định cho 1 trường nào đó khi thêm mới một bản ghi. Ví dụ
 
+```php
+protected function initData()
+{
+	parent::initData();
 
+	$this->data->published = 0;
+	$this->data->access    = 4;
+}
+```
+Với đoạn code vừa rồi, trường published khi thêm mới sẽ được set thành No (thay vì Yes như mặc định), trường access sẽ có giá trị = 4 (thay vì = 2 , Public acess level như mặc định)
 
+**2. Hàm beforeStore()**
 
+Như trong ví dụ ở trên, hàm này dùng để chuẩn bị dữ liệu trước khi dữ liệu được lưu vào database. Nó cũng có thể được sử dụng để upload file, resize image... nếu cần thiết.
+
+**3. Hàm afterStore()**
+
+Hàm này thường được sử dụng để sử lý thêm các thao tác cần thiết sau khi dữ liệu chính (của item) đã được lưu vào database. Chẳng hạn đây là một hàm sử lý trường hợp thêm 1 coupon và coupon code có thể được assign vào nhiều plans trong Membership Pro. Có thể bỏ qua nội dung của hàm này nếu nó quá phức tạp, quan trọng là nắm được ý tưởng sử lý dữ liệu
+
+```php
+protected function afterStore($row, $input, $isNew)
+{
+	$db    = $this->getDbo();
+	$query = $db->getQuery(true);
+
+	$planIds = $input->get('plan_id', [], 'array');
+
+	if (empty($planIds) || $planIds[0] == 0)
+	{
+		$row->plan_id = 0;
+	}
+	else
+	{
+		$row->plan_id = 1;
+	}
+
+	$row->store(); // Store the plan_id field
+
+	if (!$isNew)
+	{
+		$query->delete('#__osmembership_coupon_plans')
+			->where('coupon_id = ' . $row->id);
+		$db->setQuery($query);
+		$db->execute();
+	}
+
+	if ($row->plan_id != 0)
+	{
+		$query->clear();
+
+		for ($i = 0, $n = count($planIds); $i < $n; $i++)
+		{
+			$planId = $planIds[$i];
+
+			if ($planId > 0)
+			{
+				$query->values("$row->id, $planId");
+			}
+		}
+
+		$query->insert('#__osmembership_coupon_plans')
+			->columns('coupon_id, plan_id');
+		$db->setQuery($query);
+
+		$db->execute();
+	}
+}
+```
