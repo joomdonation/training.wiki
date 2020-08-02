@@ -16,7 +16,7 @@ RAD
 
   - [MVC Introduction](MVC-Introduction)
   - [RADModelList](model-list)
-  - [RADViewList](view-list)
+  - [RADViewList](RADViewList)
   - [RADModelAdmin](model-admin)
   - [RADViewItem](view-item)
   - [Naming Convention](Naming-convention)
