@@ -25,7 +25,7 @@ class TrainingViewItemsHtml extends RADViewList
 
 # Các thuộc tính quan trọng của một class extends từ RADViewList
 
-1. $this->state
+**1. $this->state**
 
 Như đã đề cập ở phần RADModelList, thông thường ở các view hiển thị danh sách các bản ghi, ta có các filter (search box cho phép nhập keywords để search, các dropdown filter như filter records by access level, filter records by published status....). Mỗi một filter như vậy thực tế là một thể input hoặc một select dropdown. Giá trị người dùng nhập vào (trường hợp searchbox) hoặc chọn (trường hợp dropdown) sẽ được lưu vào model state và có thể được truy cập thông qua thuộc tính state của view class:
 
@@ -33,15 +33,15 @@ Như đã đề cập ở phần RADModelList, thông thường ở các view hi
 - $this->state->filter_state: Chứa giá trị người dùng chọn ở published status dropdown filter
 - $this->state->filter_access: Chứa giá trị người dùng chọn ở Access Level dropdown filter
 
-2. $this->items
+**2. $this->items**
 
 Thuộc tính này chứa danh sách các bản ghi sẽ được hiển thị (các bản ghi này được lấy từ database dưới sự trợ giúp của model tương ứng với view - extends RADModelList class)
 
-3. $this->pagination
+**3. $this->pagination**
 
 Thuộc tính này chứa pagination object cho phén hiển thị pagination để người dùng có thể navigate đến các trang khác nhau để xem các bản ghi (trong trường hợp có quá nhiều bản ghi và không thể hiển thị hết trên cùng 1 trang)
 
-4. $this->lists:
+**4. $this->lists:**
 
 Thuộc tính này là một mảng. Mỗi phần tử của mảng thực chất là 1 filter dropdown. Nếu muốn thêm dropdown filter (như filter_category_id trong ví dụ trên), ta cũng lưu cái dropdown filter đấy vào thành 1 phần tử của mảng $this->lists. Về cơ bản, tất cả các filters sẽ được tạo (sử dụng hàm JHtml::_('select.genericlist'); và chứa trong $this->lists
 
@@ -55,11 +55,11 @@ echo $this->lists['filter_state'];
 
 # Các hàm bạn thường phải override khi làm việc với RADViewList
 
-1. Hàm prepareView
+1. Hàm **prepareView**
 
 - Thông thường bạn phải override hàm này khi cần chuẩn bị thêm dữ liệu cho view, chẳng hạn trong view items, ngoài các filter mặc định, ta cần thêm code đề build filter categories cho phép người dùng chọn 1 category và hệ thống sẽ hiển thị các items thuộc category đó. Khi override hàm này, nhớ gọi parent::prepareView(); trước để hệ thống tự chuẩn bị các dữ liệu cơ bản đầu tiên của view ($this->state, $this->pagination, $this->items, $this->lists)
 
-2. Hàm addToolbar
+2. Hàm **addToolbar**
 
 ![Toolbar buttons](https://user-images.githubusercontent.com/977664/89120240-fc5cf480-d4de-11ea-953a-7d6599bce2e8.png)
 
