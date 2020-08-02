@@ -135,3 +135,64 @@ protected function afterStore($row, $input, $isNew)
 	}
 }
 ```
+
+**3. Hàm beforeDelete($cid)**
+
+```php
+/**
+ * Give a chance for child class to pre-process the delete. For example, delete the relation records
+ *
+ * @param   array  $cid  Ids of deleted record
+ */
+protected function beforeDelete($cid)
+{
+
+}
+```
+
+Hàm này có thể được gọi trước khi hệ thống tiến hành xóa các bản ghi trong cơ sở dữ liệu. Chúng ta có thể sử dụng nó để viết code:
+
+- Xóa dữ liệu từ các bảng phụ thuộc trước
+- Hoặc trong trường hợp dữ liệu đang cần xóa có file attachment, chúng ta có thể xóa file liên quan đến những bản ghi này trước khi thực sự xóa dữ liệu khỏi database
+
+**4. Hàm afterDelete($cid)**
+
+```php
+/**
+ * Give a chance for child class tp post-process the delete. For example, delete the relation records
+ *
+ * @param   array  $cid  Ids of deleted record
+ */
+protected function afterDelete($cid)
+{
+
+}
+```
+
+Hàm này được gọi sau khi dữ liệu (cho bảng chính) đã được xóa. Chúng ta có thể sử dụng nó để viết code xóa dữ liệu trong các bảng liên quan nếu cần thiết.
+
+**5. Hàm beforePublish($cid, $state)**
+```php
+protected function beforePublish($cid, $state)
+{
+
+}
+```
+
+Hàm này được gọi trước khi hệ thống thực hiện publish/unpublish items.
+
+**5. Hàm afterPublish($cid, $state)**
+```php
+/**
+ * Give a chance for child class to post-process the publish.
+ *
+ * @param   array  $cid
+ * @param   int    $state
+ */
+protected function afterPublish($cid, $state)
+{
+
+}
+```
+
+Hàm này được gọi sau khi hệ thống đã thực hoàn thành publish/unpublish các items.
