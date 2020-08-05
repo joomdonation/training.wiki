@@ -41,15 +41,23 @@ $lastName  = $input->getString('last_name');
 
 - Nếu dữ liệu cần lấy về là một mảng, sử dụng hàm get với array filter
 
+```php
 $cid = $input->get('cid', [], 'array');
+```
 
 Nếu từng phần tử của mảng là một số nguyên, ta có thể sử dụng \Joomla\Utilities\ArrayHelper::toInteger để convert và chắc chắn mọi phần tử của mảng là một số nguyên
 
+```php
 $cid = \Joomla\Utilities\ArrayHelper::toInteger($cid);
+```
 
 - Nếu dữ liệu là một số thập phân, ta có thể sử dụng hàm ->getFloat
 
+```php
 $price = $input->getFloat('price'); // Hoặc $price = $input->get('price', 0, 'float');
+```
 
 - Nếu dữ liệu là HTML, sử dụng hàm getHtml
+```php
 $description = $input->getHtml('description');
+```
