@@ -1,0 +1,55 @@
+# Lấy về input object
+
+Cách đơn giản nhất đề lấy về input object là thông qua application
+
+```php
+$input = JFactory::getApplication()->input;
+```
+Tuy nhiên, khi làm việc với components from our team, trong controller và trong view classes, chúng ta cần lấy input thông qua input property của những class này. Lí do là vì our components support HMVC
+
+```php
+// Trong controller code
+$input = $this->input;
+// Trong view code
+$input = $this->input;
+```
+
+# Lấy về dữ liệu
+
+Khi làm việc với dữ liệu, bạn cần lưu ý rằng dữ liệu là do người dùng nhập vào (và họ có thể thay đổi, kể cả dữ liệu truyền trên URL). Quy tắc là không nên tin tưởng vào dữ liệu do người dùng nhập, bạn có thể nghĩ rằng dữ liệu từ biến id là một số nguyên nhưng thực tế người dùng có thể truyền vào đó một chuỗi (string), thậm chí là 1 câu SQL gây ra lỗi SQL injection. Vì vậy, khi lấy về dữ liệu, ta phải dùng hàm tương ứng để tránh có lỗ hổng (không để hacker có cơ hội hack vào code của ta)
+
+- Nếu dữ liệu của bạn là một số nguyên (ví dụ id của bản ghi..), ta cần dùng hàm ->getInt
+```php
+$id     = $input->getInt('id'); // Hoặc $id = $input->get('id', 0, 'int');
+$Itemid = $input->getInt('Itemid'); // Trả về ID của active menu item
+```
+- Nếu bạn cần lấy về option (tên component), task (giá trị biến task, quyết định hàm nào trong controller nào sẽ được thực hiện), view (tên view), layout (tên layout), sử dụng hàm ->getCmd();
+
+```php
+$option = $input->getCmd('option');
+$view   = $input->getCmd('view');
+$layout = $input->getCmd('layout');
+$task   = $input->getCmd('task');
+```
+
+- Nếu bạn cần lấy về dữ liệu là một chuỗi, sử dụng hàm getString
+
+```php
+$firstName = $input->getString('first_name');
+$lastName  = $input->getString('last_name');
+```
+
+- Nếu dữ liệu cần lấy về là một mảng, sử dụng hàm get với array filter
+
+$cid = $input->get('cid', [], 'array');
+
+Nếu từng phần tử của mảng là một số nguyên, ta có thể sử dụng \Joomla\Utilities\ArrayHelper::toInteger để convert và chắc chắn mọi phần tử của mảng là một số nguyên
+
+$cid = \Joomla\Utilities\ArrayHelper::toInteger($cid);
+
+- Nếu dữ liệu là một số thập phân, ta có thể sử dụng hàm ->getFloat
+
+$price = $input->getFloat('price'); // Hoặc $price = $input->get('price', 0, 'float');
+
+- Nếu dữ liệu là HTML, sử dụng hàm getHtml
+$description = $input->getHtml('description');
