@@ -7,10 +7,9 @@ PHP Basic
   - [String Functions](String-Functions)
 
 Joomla API
-
-  - [Working with database](Working-with-Database)
-  - [Working with input data using JInput](Working-with-input-data-using-JInput)
-  - [Working with form inputs using JHtml](Working-with-form-input-(JHtml))
+  - [JApplication](working-with-japplication)  
+  - [JInput](working-with-input)
+  - [JDatabase](working-with-database)
 
 RAD
 
