@@ -61,3 +61,42 @@ $price = $input->getFloat('price'); // Hoặc $price = $input->get('price', 0, '
 ```php
 $description = $input->getHtml('description');
 ```
+
+# Sử dụng hàm get
+
+Khi bạn gọi các hàm trên, thực chất là Joomla sẽ gọi hàm ->get của input class và sử dụng filter tương ứng. Hàm ->get có ba tham số:
+```php
+/**
+ * Gets a value from the input data.
+ *
+ * @param   string  $name     Name of the value to get.
+ * @param   mixed   $default  Default value to return if variable does not exist.
+ * @param   string  $filter   Filter to apply to the value.
+ *
+ * @return  mixed  The filtered input value.
+ *
+ * @since   11.1
+ */
+public function get($name, $default = null, $filter = 'cmd')
+```
+- Tham số đầu tiên là tên của biến bạn cần lấy dữ liệu
+- Tham số thứ 2 là giá trị mặc định (khi biến bạn cần lấy dữ liệu không được truyền đi trong request (GET hoặc POST)
+- Tham số thứ 3 là filter được áp dụng cho dữ liệu trả về để có được dữ liệu với kiểu mong muốn. Joomla hỗ trợ những loại filter sau:
+
+` *                           INT:       An integer, or an array of integers,`
+ `*                           UINT:      An unsigned integer, or an array of unsigned integers,`
+ `*                           FLOAT:     A floating point number, or an array of floating point numbers,`
+ `*                           BOOLEAN:   A boolean value,`
+ `*                           WORD:      A string containing A-Z or underscores only (not case sensitive),`
+ `*                           ALNUM:     A string containing A-Z or 0-9 only (not case sensitive),`
+ `*                           CMD:       A string containing A-Z, 0-9, underscores, periods or hyphens (not case sensitive),`
+ `*                           BASE64:    A string containing A-Z, 0-9, forward slashes, plus or equals (not case sensitive),`
+ `*                           STRING:    A fully decoded and sanitised string (default),`
+ `*                           HTML:      A sanitised string,`
+ `*                           ARRAY:     An array,`
+ `*                           PATH:      A sanitised file path, or an array of sanitised file paths,`
+ `*                           TRIM:      A string trimmed from normal, non-breaking and multibyte spaces`
+ `*                           USERNAME:  Do not use (use an application specific filter),`
+ `*                           RAW:       The raw string is returned with no filtering,`
+ `*                           unknown:   An unknown filter will act like STRING. If the input is an array it will return an`
+ `*                                      array of fully decoded and sanitised strings.`
