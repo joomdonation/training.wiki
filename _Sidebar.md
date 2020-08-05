@@ -4,7 +4,7 @@ Joomla API
   - [JApplication](working-with-japplication)  
   - [JInput](working-with-input)
   - [JDatabase](working-with-database)
-  - [Common Static Methods and Constants](static-methods-and-constant)
+  - [Static Methods & Constants](static-methods-and-constant)
 
 RAD
 
