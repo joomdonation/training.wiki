@@ -103,3 +103,34 @@ public function get($name, $default = null, $filter = 'cmd')
  *                           unknown:   An unknown filter will act like STRING. If the input is an array it will return an
  *                                      array of fully decoded and sanitised strings.
 ```
+
+Ví dụ:
+
+```php
+$id          = $input->get('id', 0, 'int');
+$option      = $input->get('option', '', 'cmd');
+$firstName   = $input->get('first_name', '', 'string');
+$description = $input->get('first_name', '', 'html');
+$price       = $input->get('price', 0, 'float');
+```
+
+# Lấy dữ liệu từ GET và POST
+
+Khi bạn lấy dữ liệu trực tiếp từ $input, nó sẽ bao gồm dữ liệu của cả GET và POST. Nếu bạn chỉ lấy dữ liệu từ GET, sử dụng $input->get. Tương tự nếu lấy dữ liệu từ POST, sử dụng $input->post
+
+Ví dụ:
+
+```php
+$id          = $input->get->getInt('id', 0);
+$description = $input->post->getHtml('description');
+```
+
+# Lấy về toàn bộ dữ liệu trong input
+
+Tiếc là Joomla input không có cách đơn giản nào để lấy toàn bộ dữ liệu từ input. Nhưng trong our extensions, ta có thể dùng hàm getData()
+
+$data = $this->input->getData();
+
+Khi sử dụng hàm này, hệ thống sẽ tự động filter data cho từng biến input để an toàn. Nếu vì lí do nào đó mình không muốn filter (ví dụ khi data được nhập trong backend), ta có thể truyền một tham số:
+
+$data = $input->getData(RAD_INPUT_ALLOWRAW);
