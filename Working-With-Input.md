@@ -129,8 +129,12 @@ $description = $input->post->getHtml('description');
 
 Tiếc là Joomla input không có cách đơn giản nào để lấy toàn bộ dữ liệu từ input. Nhưng trong our extensions, ta có thể dùng hàm getData()
 
+```php
 $data = $this->input->getData();
+```
 
 Khi sử dụng hàm này, hệ thống sẽ tự động filter data cho từng biến input để an toàn. Nếu vì lí do nào đó mình không muốn filter (ví dụ khi data được nhập trong backend), ta có thể truyền một tham số:
 
+```php
 $data = $input->getData(RAD_INPUT_ALLOWRAW);
+```
