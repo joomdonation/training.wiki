@@ -1,11 +1,5 @@
 [Home](Home)
 
-PHP Basic
-
-  - [Control Structures](Control-Structures)
-  - [Array Functions](Array-Functions)
-  - [String Functions](String-Functions)
-
 Joomla API
   - [JApplication](working-with-japplication)  
   - [JInput](working-with-input)
