@@ -4,6 +4,7 @@ Joomla API
   - [JApplication](working-with-japplication)  
   - [JInput](working-with-input)
   - [JDatabase](working-with-database)
+  - [Loading JS & CSS](loading-js-and-css)
   - [Static Methods & Constants](static-methods-and-constant)
 
 RAD
