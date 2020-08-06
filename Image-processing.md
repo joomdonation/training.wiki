@@ -1,1 +1,0 @@
-Describe how to use JImage library to upload, resize, crop images
