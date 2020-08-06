@@ -41,3 +41,20 @@ $mailer->addAttachment($attachmentFile);
 
 Với sample code ở phía trên, hệ thống sẽ send file mycv.pdf đến user (file này ở root folder của website)
 
+Nếu bạn muốn send BCC email đến một vài người khác, sử dụng addBcc method
+
+```php
+$mailer->addBcc('email1@joomdonation.com');
+```
+
+Trong trường hợp muốn BCC đến nhiều emails, khi gọi hàm addBCC, bạn có thể truyền vào một mảng các email
+
+```php
+$mailer->addBcc(['email1@joomdonation.com', 'email2@joomdonation.com']);
+```
+Cuối cùng, sử dụng addRecipient method để thiết lập email sẽ nhận được email bạn send và sử dụng Send method để send
+
+```php
+$mailer->addRecipient('tuanpn@joomdonation.com');
+$mailer->Send();
+```
