@@ -65,9 +65,4 @@ Trong trường hợp muốn BCC đến nhiều emails, khi gọi hàm addBCC, b
 ```php
 $mailer->addBcc(['email1@joomdonation.com', 'email2@joomdonation.com']);
 ```
-Cuối cùng, sử dụng addRecipient method để thiết lập email sẽ nhận được email bạn send và sử dụng Send method để send
-
-```php
-
-$mailer->Send();
-```
+Cuối cùng, sử dụng addRecipient method để thiết lập email sẽ nhận được email bạn send và sử dụng Send method để send.
