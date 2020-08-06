@@ -6,6 +6,9 @@ Joomla API
   - [JDatabase](working-with-database)
   - [Loading JS & CSS](loading-js-and-css)
   - [Static Methods & Constants](static-methods-and-constant)
+  - [Send Emails](Send-Emails)
+  - [Handle file upload](handle-file-upload)
+  - [Image processing](image-processing)
 
 RAD
 
@@ -20,11 +23,3 @@ RAD
   - [Publish items](Publish-records)
   - [Delete items](Important-vars-in-a-request)
   - [Change items ordering](Important-vars-in-a-request)
-
-Other topics
-
-  - [Send Emails](Send-Emails)
-  - [Handle file upload](handle-file-upload)
-  - [Image processing](image-processing)
-
-Resources
