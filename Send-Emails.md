@@ -4,7 +4,7 @@ Trong Joomla, để send emails, ta sử dụng mailer object.
 $mailer = JFactory::getMailer();
 ```
 
-# Basic mailer setup
+# Basic Mailer Setup
 Mặc định, Joomla sẽ sử dụng From Name and From Email để send email. Nếu ta muốn sử dụng From Name and From Email khác (ví dụ, cấu hình riêng từ component của mình), tat có thể sử dụng hàm **setSender**
 
 ```php
