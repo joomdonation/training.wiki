@@ -47,3 +47,18 @@ Sử dụng app để lấy về active menu item của trang hiện tại (th�
 ```php
 $active = $app->getMenu()->getActive();
 ```
+# Kiểm tra frontend và backend
+
+Thỉnh thoảng, mình sẽ có nhu cầu xem code hiện tại chạy trong frontend hoặc backend. Khi đó mình có thể sử dụng hàm **isClient**
+
+```php
+if ($app->isClient('site'))
+{
+// Code được chạy ở frontend
+}
+
+if ($app->isClient('administrator'))
+{
+// Code được chạy ở backend
+}
+```
