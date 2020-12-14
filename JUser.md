@@ -5,11 +5,11 @@ $user = JFactory::getUser();
 // Kiểu tra xem user logged in or not
 if ($user->id)
 {
-echo 'User Logged In';
+	echo 'User Logged In';
 }
-else 
+else
 {
- echo 'The user is not logged in';
+	echo 'The user is not logged in';
 }
 
 // Lấy về các thông tin cơ bản của user
