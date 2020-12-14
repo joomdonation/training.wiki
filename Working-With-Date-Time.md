@@ -19,3 +19,94 @@ echo JHtml::_('date', $row->created_date , 'm-d-Y H:i:s', null);
 ```
 
 Để xem các tham số có thể được sử dụng cho date format, check https://www.php.net/manual/en/datetime.format.php
+
+# Làm việc với Datetime thông qua JDate
+
+Joomla có JDate class (extends PHP DateTime) class https://www.php.net/manual/en/class.datetime.php giúp cho việc làm với datetime trở lên tiện lợi hơn
+
+## Tạo date object
+
++ Với ngày giờ cụ thể
+
+```php
+$date = JFactory::getDate('2020-12-31 20:00:00');
+```
++ Với ngày giờ hiện tại
+$date = JFactory::getDate();
+
++ Với Relative Formats https://www.php.net/manual/en/datetime.formats.relative.php
+```php
+$date = JFactory::getDate('now');
+$date = JFactory::getDate('tomorrow');
+$date = JFactory::getDate('yesterday');
+$date = JFactory::getDate('next week');
+$date = JFactory::getDate('next month');
+$date = JFactory::getDate('next year');
+$date = JFactory::getDate('previous year');
+```
+
+## add
+
+Method này cho phép cộng thêm 1 khoảng thời gian nhất định (năm, tháng, ngày, giờ, phút, giây....) vào một ngày tháng có sẵn
+
+```php
+$date->add(new DateInterval('P4D')); // Cộng thêm 4 ngày
+$date->add(new DateInterval('P1Y3M4D')); // Cộng thêm 1 năm, 3 tháng, 4 ngày
+$date->add(new DateInterval('P3H4M2S')); // Cộng thêm 3 giờ, 4 phút, 2 giây
+$date->add(new DateInterval('P1DT3H4M2S')); // Cộng 1 ngày thêm 3 giờ, 4 phút, 2 giây. Lưu ý nếu có cả date và time thì phải phân cách bằng T
+```
+
+Tra cứu https://www.php.net/manual/en/dateinterval.construct.php để hiểu các string có thể được sử dụng trong chuỗi truyền vào DateInterval
+
+## sub
+Method này cho phép cộng thêm 1 khoảng thời gian nhất định (năm, tháng, ngày, giờ, phút, giây....) vào một ngày tháng có sẵn
+
+```php
+$date->sub(new DateInterval('P4D')); // Trừ đi 4 ngày
+$date->sub(new DateInterval('P1Y3M4D')); // Trừ đi 1 năm, 3 tháng, 4 ngày
+$date->sub(new DateInterval('P3H4M2S')); // Trừ đi 3 giờ, 4 phút, 2 giây
+$date->sub(new DateInterval('P1DT3H4M2S')); // Trừ đi 1 ngày thêm 3 giờ, 4 phút, 2 giây. Lưu ý nếu có cả date và time thì phải phân cách bằng T
+```
+## modify
+
+Method này cho phép chỉnh sửa (add/sub) một khoảng thời gian nào đó vào 1 $date object
+
+$date->modify('+1 day'); // Thêm 1 ngày vào date time hiện tại
+$date->modify('+2 day'); // Them 2 ngày vào date time hiện tại
+$date->modify('-2 minutes');
+$date->modify('+2 month');
+
+## So sánh 2 dates
+
+$date1 = JFactory::getDate('2020-12-31 10:00:00');
+$date2 = JFactory::getDate('2020-11-31 10:00:00');
+
+var_dump($date1 > $date2); // true
+var_dump($date1 < $date2); // false
+var_dump($date1 == $date2); // false
+
+## Tính toán sự khác ngay giữa 2 datetime sử dụng datediff
+
+Method này cho phép tính toán sự khác nhau giữa 2 ngày giờ. Kết quả trả về là 1 dateinterval object https://www.php.net/manual/en/dateinterval.construct.php
+
+```php
+$date1 = JFactory::getDate('2020-12-31 10:00:00');
+$date2 = JFactory::getDate('2020-11-31 10:00:00');
+$diff = $date1->diff($date2);
+var_dump($diff);
+echo echo $diff->days; // Hiển thị số ngày khác nhau tính theo đơn vị ngày
+```
+
+Từ đó, ta có thể tính ra xem 2 dates hơn kém nhau bao nhiêu năm, tháng, ngày, giờ, phút, giây. Chú ý rằng để trả về tổng số ngày khác nhau, ta có thể sử dụng echo $diff->days;
+
+
+
+
+
+
+
+
+
+
+
+
