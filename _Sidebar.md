@@ -9,6 +9,9 @@ Joomla API
   - [Send Emails](Send-Emails)
   - [Handle file upload](handle-file-upload)
   - [Image processing](image-processing)
+  - [JUser](juser)
+  - [JDate](jdate)
+  - [JFactory](jfactory)
 
 RAD
 
