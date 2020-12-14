@@ -99,14 +99,30 @@ echo echo $diff->days; // Hiển thị số ngày khác nhau tính theo đơn v�
 
 Từ đó, ta có thể tính ra xem 2 dates hơn kém nhau bao nhiêu năm, tháng, ngày, giờ, phút, giây. Chú ý rằng để trả về tổng số ngày khác nhau, ta có thể sử dụng echo $diff->days;
 
+## Làm việc với timezone
 
+Đây có lẽ là phần khó nhất khi làm việc với datetime. Tất cả các đoạn code ở trên đều mặc định làm việc với GMT/UTC timezone. Giả sử chúng ta muốn làm việc tới timezone của website:
 
+- Tạo ra date object với timezone của website
+```php
+$date = JFactory::getDate('now', JFactory::getConfig()->get('offset')); 
+$date = JFactory::getDate('2020-12-31 19:45:00', JFactory::getConfig()->get('offset')); 
+```
 
+- Trả về ngày giờ của date theo website timezone
 
+```php
+echo $date->format('Y-m-d H:i:s', true);
+```
 
+- Trả về ngày giờ hiện tại theo UTC/GMT timezone
 
+```php
+echo $date->format('Y-m-d H:i:s');
+```
 
+Như vậy, có thể thấy nếu muốn lấy ngày giờ hiện tại theo timezone của website, ta có thể dùng
+$date = JFactory::getDate('now', JFactory::getConfig()->get('offset')); 
+echo $date->format('Y-m-d H:i:s', true);
 
-
-
-
+Chú ý rằng khi gọi hàm format, nếu tham số thứ 2 bằng true thì hệ thống sẽ trả về date time theo timezone mình truyền vào khi tạo date object. Nếu false thì sẽ trả về datetime theo UTC/GMT timezone
